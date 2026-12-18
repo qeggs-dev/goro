@@ -352,6 +352,8 @@ export function binaryOp(vm, operator, left, right) {
     case "instanceof": {
       if (!isCallable(right)) throw new TypeError("Right-hand side of 'instanceof' is not callable");
       if (!(left instanceof GObject)) return false;
+      if (vm && vm.arrayCtor === right) return left instanceof GArray;
+      if (vm && vm.objectCtor === right) return true;
       const prototype = right.prototypeObj ?? null;
       if (!(prototype instanceof GObject)) return false;
       let current = left.proto;

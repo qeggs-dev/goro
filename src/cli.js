@@ -14,6 +14,11 @@ function usage() {
     "  goro -e \"print(1 + 2)\"       evaluate source text",
     "  goro --version",
     "  goro --help",
+    "",
+    "Options:",
+    "  --no-jit              disable the numeric wasm JIT",
+    "  --jit-threshold <n>   calls before a hot function is JIT-compiled (default 32)",
+    "  --max-steps <n>       bytecode instruction budget (default 5000000)",
   ].join("\n") + "\n";
 }
 
@@ -21,6 +26,8 @@ export async function main(argv) {
   let source = null;
   let name = "<eval>";
   let maxSteps = undefined;
+  let jit = true;
+  let jitThreshold = undefined;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") {
@@ -48,6 +55,18 @@ export async function main(argv) {
       }
       continue;
     }
+    if (arg === "--no-jit") {
+      jit = false;
+      continue;
+    }
+    if (arg === "--jit-threshold") {
+      jitThreshold = Number(argv[++i]);
+      if (!Number.isInteger(jitThreshold) || jitThreshold < 1) {
+        process.stderr.write("goro: --jit-threshold needs a positive integer\n");
+        return 2;
+      }
+      continue;
+    }
     if (arg.startsWith("-")) {
       process.stderr.write(`goro: unknown option ${arg}\n`);
       return 2;
@@ -71,6 +90,8 @@ export async function main(argv) {
   try {
     const result = runSource(source, {
       maxSteps,
+      jit,
+      jitThreshold,
       onOutput: (text) => process.stdout.write(text),
     });
     if (result.error) {

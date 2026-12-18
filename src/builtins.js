@@ -289,6 +289,7 @@ export function installBuiltins(vm) {
     return target;
   }, 2);
   addNative(ObjectCtor, "is", (_vm, _this, args) => Object.is(args[0], args[1]), 2);
+  vm.objectCtor = ObjectCtor;
   define("Object", ObjectCtor);
 
   const ArrayCtor = new NativeFunction("Array", (_vm, _this, args) => new GArray(args.slice()), {
@@ -303,6 +304,7 @@ export function installBuiltins(vm) {
   });
   addNative(ArrayCtor, "isArray", (_vm, _this, args) => args[0] instanceof GArray, 1);
   addNative(ArrayCtor, "of", (_vm, _this, args) => new GArray(args.slice()));
+  vm.arrayCtor = ArrayCtor;
   define("Array", ArrayCtor);
 
   // ---- Math --------------------------------------------------------------

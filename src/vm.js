@@ -26,7 +26,10 @@ export class VM {
     this.globalObject = null;
     this._rngState = (options.seed ?? 0x9e3779b9) >>> 0;
     if (this._rngState === 0) this._rngState = 1;
-    this.jit = new JitEngine(this, { threshold: options.jitThreshold ?? 32 });
+    this.jit = new JitEngine(this, {
+      threshold: options.jitThreshold ?? 32,
+      enabled: options.jit !== false,
+    });
     installBuiltins(this);
   }
 

@@ -1,14 +1,15 @@
 {
   "name": "goro-lang",
   "version": "0.1.0",
-  "description": "A small from-scratch JavaScript engine with Go-style goroutines, channels, and select.",
+  "description": "GORO: a small Acorn-parsed JavaScript engine with a bytecode VM, Go-style goroutines/channels/select, and a numeric Wasm JIT.",
   "type": "module",
   "bin": {
     "goro": "./bin/goro.js"
   },
   "scripts": {
     "test": "node --test --test-isolation=none",
-    "verify": "node tools/verify.mjs"
+    "verify": "node tools/verify.mjs",
+    "start": "node bin/goro.js"
   },
   "engines": {
     "node": ">=22"
@@ -31,10 +32,22 @@
     "src",
     "docs",
     "examples",
+    "tests",
+    "tools",
     "README.md",
     "LICENSE"
   ],
   "dependencies": {
     "acorn": "8.19.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qeggs-dev/goro.git"
+  },
+  "homepage": "https://github.com/qeggs-dev/goro#readme",
+  "bugs": {
+    "url": "https://github.com/qeggs-dev/goro/issues"
+  },
+  "main": "./src/index.js",
+  "exports": "./src/index.js"
 }
