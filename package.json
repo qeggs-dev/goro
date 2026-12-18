@@ -1,0 +1,37 @@
+{
+  "name": "goro-lang",
+  "version": "0.1.0",
+  "description": "A small from-scratch JavaScript engine with Go-style goroutines, channels, and select.",
+  "type": "module",
+  "bin": {
+    "goro": "./bin/goro.js"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none",
+    "verify": "node tools/verify.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "javascript",
+    "js-engine",
+    "interpreter",
+    "bytecode-vm",
+    "goroutine",
+    "channel",
+    "concurrency",
+    "csp",
+    "go"
+  ],
+  "author": "Qeggs",
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ]
+}
