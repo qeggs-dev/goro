@@ -29,6 +29,8 @@ await check("project baseline: MIT, Qeggs, docs and only acorn as a dependency",
   assert.equal(pkg.license, "MIT");
   assert.equal(pkg.author, "Qeggs");
   assert.deepEqual(Object.keys(pkg.dependencies), ["acorn"]);
+  assert.match(pkg.description, /feasibility|proof of concept/i, "package description must state the feasibility-only scope");
+  assert.match(readFileSync(path.join(ROOT, "README.md"), "utf8"), /可行性验证（proof of concept）/, "README must lead with the feasibility-only positioning");
   assert.match(readFileSync(path.join(ROOT, "LICENSE"), "utf8"), /Copyright \(c\) 2026 Qeggs/);
   for (const file of ["README.md", "docs/language.md", "docs/concurrency.md", "docs/architecture.md", "docs/jit.md", "docs/references.md", "docs/boundaries.md", "docs/verification.md"]) {
     assert.ok(existsSync(path.join(ROOT, file)), `missing ${file}`);

@@ -1,7 +1,7 @@
 {
   "name": "goro-lang",
   "version": "0.1.0",
-  "description": "GORO: a small Acorn-parsed JavaScript engine with a bytecode VM, Go-style goroutines/channels/select, and a numeric Wasm JIT.",
+  "description": "GORO (feasibility proof of concept): an Acorn-parsed JavaScript subset with a bytecode VM, Go-style goroutines/channels/select, and a numeric Wasm JIT. Not production-ready.",
   "type": "module",
   "bin": {
     "goro": "./bin/goro.js"
@@ -23,7 +23,9 @@
     "channel",
     "concurrency",
     "csp",
-    "go"
+    "go",
+    "proof-of-concept",
+    "feasibility"
   ],
   "author": "Qeggs",
   "license": "MIT",
